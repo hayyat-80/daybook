@@ -1,0 +1,272 @@
+[
+  {
+    "id": "pronouns",
+    "order": 1,
+    "titleEn": "Personal pronouns",
+    "titleUr": "ذاتی ضمائر",
+    "explainEn": "German personal pronouns: ich, du, er/sie/es, wir, ihr, sie/Sie.",
+    "explainUr": "جرمن ذاتی ضمائر: ich (میں)، du (تم)، er/sie/es، wir، ihr، sie/Sie۔",
+    "structureNoteEn": "Subject pronoun usually comes first in a simple sentence: Ich lerne Deutsch.",
+    "structureNoteUr": "سادہ جملے میں فاعل پہلے آتا ہے: Ich lerne Deutsch۔",
+    "examples": [
+      { "de": "Ich heiße Hayyat.", "en": "My name is Hayyat.", "ur": "میرا نام حیات ہے۔" },
+      { "de": "Du lernst Deutsch.", "en": "You are learning German.", "ur": "تم جرمن سیکھ رہے ہو۔" },
+      { "de": "Wir wohnen in Chemnitz.", "en": "We live in Chemnitz.", "ur": "ہم کیمینٹز میں رہتے ہیں۔" }
+    ],
+    "exercises": [
+      {
+        "id": "pronouns_1",
+        "promptEn": "Which pronoun means 'I'?",
+        "promptUr": "کون سا ضمیر 'میں' کے لیے ہے؟",
+        "kind": "mcq",
+        "options": ["du", "ich", "wir", "sie"],
+        "answer": "ich",
+        "explainEn": "ich = I.",
+        "explainUr": "ich کا مطلب میں ہے۔"
+      },
+      {
+        "id": "pronouns_2",
+        "promptEn": "Fill: ___ studiere in Chemnitz. (I)",
+        "promptUr": "خالی بھریں: ___ studiere in Chemnitz۔ (میں)",
+        "kind": "fill",
+        "answer": "Ich",
+        "explainEn": "Use Ich for 'I' at the start of a sentence.",
+        "explainUr": "جملے کے شروع میں 'میں' کے لیے Ich استعمال کریں۔"
+      }
+    ]
+  },
+  {
+    "id": "sein_haben",
+    "order": 2,
+    "titleEn": "sein and haben",
+    "titleUr": "sein اور haben",
+    "explainEn": "sein = to be; haben = to have. You need both every day.",
+    "explainUr": "sein = ہونا؛ haben = رکھنا۔ روزمرہ دونوں ضروری ہیں۔",
+    "structureNoteEn": "ich bin / du bist / er ist … | ich habe / du hast / er hat …",
+    "structureNoteUr": "ich bin، du bist… اور ich habe، du hast… یاد رکھیں۔",
+    "examples": [
+      { "de": "Ich bin Student.", "en": "I am a student.", "ur": "میں طالب علم ہوں۔" },
+      { "de": "Ich habe Zeit.", "en": "I have time.", "ur": "میرے پاس وقت ہے۔" },
+      { "de": "Sie ist Ärztin.", "en": "She is a doctor.", "ur": "وہ ڈاکٹر ہیں۔" }
+    ],
+    "exercises": [
+      {
+        "id": "sein_1",
+        "promptEn": "Fill: Ich ___ hungrig. (sein)",
+        "promptUr": "خالی: Ich ___ hungrig۔",
+        "kind": "fill",
+        "answer": "bin",
+        "explainEn": "ich + sein → bin.",
+        "explainUr": "ich کے ساتھ sein = bin۔"
+      },
+      {
+        "id": "haben_1",
+        "promptEn": "Fill: Du ___ einen Termin. (haben)",
+        "promptUr": "خالی: Du ___ einen Termin۔",
+        "kind": "fill",
+        "answer": "hast",
+        "explainEn": "du + haben → hast.",
+        "explainUr": "du کے ساتھ haben = hast۔"
+      }
+    ]
+  },
+  {
+    "id": "present_tense",
+    "order": 3,
+    "titleEn": "Present tense",
+    "titleUr": "حال کا زمانہ",
+    "explainEn": "Most verbs: stem + -e/-st/-t/-en/-t/-en. lernen → ich lerne, du lernst.",
+    "explainUr": "زیادہ تر افعال: جڑ + اختتام۔ lernen → ich lerne، du lernst۔",
+    "structureNoteEn": "Subject + conjugated verb + rest: Ich lerne jeden Tag Deutsch.",
+    "structureNoteUr": "فاعل + فعل + باقی جملہ۔",
+    "examples": [
+      { "de": "Ich lerne Deutsch.", "en": "I learn German.", "ur": "میں جرمن سیکھتا ہوں۔" },
+      { "de": "Er arbeitet in Chemnitz.", "en": "He works in Chemnitz.", "ur": "وہ کیمینٹز میں کام کرتا ہے۔" }
+    ],
+    "exercises": [
+      {
+        "id": "present_1",
+        "promptEn": "Conjugate: ich (wohnen)",
+        "promptUr": "صرف: ich (wohnen)",
+        "kind": "fill",
+        "answer": "wohne",
+        "explainEn": "ich + wohnen → wohne.",
+        "explainUr": "ich کے ساتھ wohne۔"
+      }
+    ]
+  },
+  {
+    "id": "articles",
+    "order": 4,
+    "titleEn": "Articles der / die / das",
+    "titleUr": "آرٹیکل der / die / das",
+    "explainEn": "Every noun has a gender. Learn article with the noun.",
+    "explainUr": "ہر اسم کی جنس ہوتی ہے۔ آرٹیکل اسم کے ساتھ یاد کریں۔",
+    "structureNoteEn": "der (masculine), die (feminine), das (neuter); plural often die.",
+    "structureNoteUr": "der مذکر، die مؤنث، das غیر مذکر؛ جمع اکثر die۔",
+    "examples": [
+      { "de": "der Tisch", "en": "the table", "ur": "میز" },
+      { "de": "die Wohnung", "en": "the apartment", "ur": "فلیٹ" },
+      { "de": "das Haus", "en": "the house", "ur": "گھر" }
+    ],
+    "exercises": [
+      {
+        "id": "art_1",
+        "promptEn": "Article for 'Universität'?",
+        "promptUr": "'Universität' کا آرٹیکل؟",
+        "kind": "mcq",
+        "options": ["der", "die", "das"],
+        "answer": "die",
+        "explainEn": "die Universität (feminine).",
+        "explainUr": "die Universität مؤنث ہے۔"
+      }
+    ]
+  },
+  {
+    "id": "nom_acc",
+    "order": 5,
+    "titleEn": "Nominative and accusative",
+    "titleUr": "فاعلی اور مفعولی حالت",
+    "explainEn": "Nominative = subject. Accusative = direct object. Masculine: der → den.",
+    "explainUr": "فاعلی = فاعل۔ مفعولی = مفعول۔ مذکر: der → den۔",
+    "structureNoteEn": "Ich sehe den Mann. (den = accusative masculine)",
+    "structureNoteUr": "Ich sehe den Mann — den مفعولی مذکر ہے۔",
+    "examples": [
+      { "de": "Der Mann ist hier.", "en": "The man is here.", "ur": "آدمی یہاں ہے۔" },
+      { "de": "Ich sehe den Mann.", "en": "I see the man.", "ur": "میں آدمی کو دیکھتا ہوں۔" }
+    ],
+    "exercises": [
+      {
+        "id": "acc_1",
+        "promptEn": "Fill: Ich kaufe ___ Apfel. (der)",
+        "promptUr": "خالی: Ich kaufe ___ Apfel۔",
+        "kind": "fill",
+        "answer": "den",
+        "explainEn": "Masculine accusative: den.",
+        "explainUr": "مذکر مفعولی: den۔"
+      }
+    ]
+  },
+  {
+    "id": "dative",
+    "order": 6,
+    "titleEn": "Dative",
+    "titleUr": "داتیو حالت",
+    "explainEn": "Dative often marks the receiver: ich gebe dem Mann das Buch.",
+    "explainUr": "داتیو اکثر وصول کنندہ دکھاتا ہے: dem Mann۔",
+    "structureNoteEn": "dem / der / dem / den (plural) for the/a in dative.",
+    "structureNoteUr": "داتیو میں dem، der، dem، den (جمع)۔",
+    "examples": [
+      { "de": "Ich helfe dem Freund.", "en": "I help the friend.", "ur": "میں دوست کی مدد کرتا ہوں۔" }
+    ],
+    "exercises": [
+      {
+        "id": "dat_1",
+        "promptEn": "Fill: Ich danke ___ Frau. (die)",
+        "promptUr": "خالی: Ich danke ___ Frau۔",
+        "kind": "fill",
+        "answer": "der",
+        "explainEn": "Feminine dative: der.",
+        "explainUr": "مؤنث داتیو: der۔"
+      }
+    ]
+  },
+  {
+    "id": "modals",
+    "order": 7,
+    "titleEn": "Modal verbs",
+    "titleUr": "مددی افعال",
+    "explainEn": "können, müssen, wollen, dürfen, sollen, mögen — modal + infinitive at end.",
+    "explainUr": "können وغیرہ + آخر میں مصدر۔",
+    "structureNoteEn": "Ich kann Deutsch sprechen.",
+    "structureNoteUr": "Ich kann Deutsch sprechen۔",
+    "examples": [
+      { "de": "Ich muss lernen.", "en": "I must study.", "ur": "مجھے پڑھنا چاہیے۔" },
+      { "de": "Ich möchte einen Kaffee.", "en": "I would like a coffee.", "ur": "میں کافی چاہتا ہوں۔" }
+    ],
+    "exercises": [
+      {
+        "id": "modal_1",
+        "promptEn": "Fill: Ich ___ schwimmen. (can)",
+        "promptUr": "خالی: Ich ___ schwimmen۔ (سکتا ہوں)",
+        "kind": "fill",
+        "answer": "kann",
+        "explainEn": "können → ich kann.",
+        "explainUr": "ich kann۔"
+      }
+    ]
+  },
+  {
+    "id": "sentence_structure",
+    "order": 8,
+    "titleEn": "Sentence structure",
+    "titleUr": "جملے کی ساخت",
+    "explainEn": "In main clauses the conjugated verb is usually in position 2.",
+    "explainUr": "مرکزی جملے میں فعل عام طور پر دوسرے مقام پر ہوتا ہے۔",
+    "structureNoteEn": "Heute lerne ich Deutsch. (time - verb - subject …)",
+    "structureNoteUr": "Heute lerne ich Deutsch۔",
+    "examples": [
+      { "de": "Am Montag arbeite ich.", "en": "On Monday I work.", "ur": "پیر کو میں کام کرتا ہوں۔" }
+    ],
+    "exercises": [
+      {
+        "id": "struct_1",
+        "promptEn": "Which word order is correct?",
+        "promptUr": "صحیح ترتیب کون سی ہے؟",
+        "kind": "mcq",
+        "options": ["Ich heute lerne Deutsch.", "Heute lerne ich Deutsch.", "Lerne heute ich Deutsch."],
+        "answer": "Heute lerne ich Deutsch.",
+        "explainEn": "Verb stays in position 2.",
+        "explainUr": "فعل دوسرے مقام پر رہتا ہے۔"
+      }
+    ]
+  },
+  {
+    "id": "prepositions",
+    "order": 9,
+    "titleEn": "Prepositions",
+    "titleUr": "حروف جار",
+    "explainEn": "Common: in, auf, mit, zu, von, für, nach. Some take accusative/dative.",
+    "explainUr": "عام: in، mit، zu، von، für، nach۔",
+    "structureNoteEn": "Ich gehe zur Universität. Ich fahre mit dem Bus.",
+    "structureNoteUr": "zur Universität، mit dem Bus۔",
+    "examples": [
+      { "de": "Ich wohne in Chemnitz.", "en": "I live in Chemnitz.", "ur": "میں کیمینٹز میں رہتا ہوں۔" }
+    ],
+    "exercises": [
+      {
+        "id": "prep_1",
+        "promptEn": "Fill: Ich fahre ___ Bus. (with)",
+        "promptUr": "خالی: Ich fahre ___ Bus۔",
+        "kind": "fill",
+        "answer": "mit dem",
+        "explainEn": "mit + dative: mit dem Bus.",
+        "explainUr": "mit dem Bus۔"
+      }
+    ]
+  },
+  {
+    "id": "past_tense",
+    "order": 10,
+    "titleEn": "Past tense (Perfekt intro)",
+    "titleUr": "ماضی (Perfekt تعارف)",
+    "explainEn": "Spoken past often uses Perfekt: haben/sein + past participle.",
+    "explainUr": "بول چال میں اکثر Perfekt: haben/sein + ماضی کا صیغہ۔",
+    "structureNoteEn": "Ich habe gelernt. Ich bin gegangen.",
+    "structureNoteUr": "Ich habe gelernt۔ Ich bin gegangen۔",
+    "examples": [
+      { "de": "Ich habe Deutsch gelernt.", "en": "I learned German.", "ur": "میں نے جرمن سیکھا۔" }
+    ],
+    "exercises": [
+      {
+        "id": "past_1",
+        "promptEn": "Fill: Ich ___ gestern gearbeitet. (haben)",
+        "promptUr": "خالی: Ich ___ gestern gearbeitet۔",
+        "kind": "fill",
+        "answer": "habe",
+        "explainEn": "ich habe + participle.",
+        "explainUr": "ich habe۔"
+      }
+    ]
+  }
+]

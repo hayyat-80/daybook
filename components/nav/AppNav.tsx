@@ -8,15 +8,34 @@ type NavItem = {
   href: string;
   labelKey: string;
   match: (path: string) => boolean;
-  mark: "home" | "salah" | "studies" | "settings";
+  mark: "home" | "planner" | "career" | "german" | "salah" | "studies" | "settings";
 };
 
-const ITEMS: NavItem[] = [
+/** Full set for desktop. */
+const DESKTOP_ITEMS: NavItem[] = [
   {
     href: "/",
     labelKey: "nav.home",
     match: (path) => path === "/",
     mark: "home",
+  },
+  {
+    href: "/planner",
+    labelKey: "nav.planner",
+    match: (path) => path.startsWith("/planner"),
+    mark: "planner",
+  },
+  {
+    href: "/career",
+    labelKey: "nav.career",
+    match: (path) => path.startsWith("/career"),
+    mark: "career",
+  },
+  {
+    href: "/german",
+    labelKey: "nav.german",
+    match: (path) => path.startsWith("/german"),
+    mark: "german",
   },
   {
     href: "/salah",
@@ -38,9 +57,15 @@ const ITEMS: NavItem[] = [
   },
 ];
 
+/** Mobile bottom bar stays at 5 so tabs never wrap. Home + Settings live in the top bar. */
+const MOBILE_ITEMS: NavItem[] = DESKTOP_ITEMS.filter(
+  (item) => item.href !== "/" && item.href !== "/settings",
+);
+
 export function AppNav() {
   const { t } = useTranslation();
   const pathname = usePathname();
+  const settingsActive = pathname.startsWith("/settings");
 
   return (
     <>
@@ -49,7 +74,7 @@ export function AppNav() {
           {t("hub.appName")}
         </Link>
         <div className="app-nav__links">
-          {ITEMS.map((item) => {
+          {DESKTOP_ITEMS.map((item) => {
             const active = item.match(pathname);
             return (
               <Link
@@ -69,10 +94,18 @@ export function AppNav() {
         <Link href="/" className="app-nav__brand">
           {t("hub.appName")}
         </Link>
+        <Link
+          href="/settings"
+          className={`app-nav__settings${settingsActive ? " is-active" : ""}`}
+          aria-label={t("nav.settings")}
+          aria-current={settingsActive ? "page" : undefined}
+        >
+          <span className="app-nav__mark mark mark--settings" aria-hidden />
+        </Link>
       </header>
 
       <nav className="app-nav app-nav--mobile" aria-label={t("nav.label")}>
-        {ITEMS.map((item) => {
+        {MOBILE_ITEMS.map((item) => {
           const active = item.match(pathname);
           return (
             <Link

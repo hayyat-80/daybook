@@ -92,10 +92,10 @@ export async function updateUserProfile(
   return findUserById(userId);
 }
 
-/** Open registration: first user always; later users only if AUTH_ALLOW_REGISTER=1. */
+/** Open registration by default. Set AUTH_ALLOW_REGISTER=0 to close after the first admin. */
 export function isRegistrationOpen(userCount: number): boolean {
   if (userCount === 0) return true;
-  return process.env.AUTH_ALLOW_REGISTER === "1";
+  return process.env.AUTH_ALLOW_REGISTER !== "0";
 }
 
 /** First account is admin (owns legacy data); every later signup is a regular user. */

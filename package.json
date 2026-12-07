@@ -12,10 +12,12 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "check": "npm run lint && npm run typecheck",
+    "test": "npx --yes tsx --test services/planner/parseNaturalLanguage.test.ts services/german/srs.test.ts",
     "prepare": "node scripts/install-git-hooks.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@types/web-push": "^3.6.4",
     "adhan": "^4.4.6",
     "dayjs": "^1.11.23",
     "drizzle-orm": "^0.45.4",
@@ -24,6 +26,7 @@
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-i18next": "^17.0.15",
+    "web-push": "^4.0.0",
     "zustand": "^5.0.15"
   },
   "devDependencies": {

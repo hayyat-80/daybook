@@ -14,12 +14,27 @@
       "studies": {
         "title": "Studium",
         "subtitle": "Stundenplan, Fristen und Kursarbeit"
+      },
+      "planner": {
+        "title": "Mein Tagesplaner",
+        "subtitle": "Plane Studium, Arbeit und Alltag an einem Ort"
+      },
+      "career": {
+        "title": "Karriere",
+        "subtitle": "Bewerbungen, Ziele und berufliches Wachstum"
+      },
+      "german": {
+        "title": "Deutsch lernen",
+        "subtitle": "Persönlicher A1→A2-Tutor mit täglichen Lektionen"
       }
     }
   },
   "nav": {
     "label": "Hauptnavigation",
     "home": "Start",
+    "planner": "Planer",
+    "career": "Karriere",
+    "german": "Deutsch",
     "salah": "Salah",
     "studies": "Studium",
     "settings": "Einstellungen"

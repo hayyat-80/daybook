@@ -6,7 +6,9 @@ import { useTranslation } from "react-i18next";
 import { AppNav } from "@/components/nav/AppNav";
 import { PageLoader } from "@/components/ui/Loader";
 import { useAppStore } from "@/stores/appStore";
+import { useCareerStore } from "@/stores/careerStore";
 import { useDeadlinesStore } from "@/stores/deadlinesStore";
+import { usePlannerStore } from "@/stores/plannerStore";
 import { useTimetableStore } from "@/stores/timetableStore";
 
 export function Gate({ children }: { children: React.ReactNode }) {
@@ -15,7 +17,10 @@ export function Gate({ children }: { children: React.ReactNode }) {
   const hydrated = useAppStore((s) => s.hydrated);
   const timetableHydrated = useTimetableStore((s) => s.hydrated);
   const deadlinesHydrated = useDeadlinesStore((s) => s.hydrated);
-  const ready = hydrated && timetableHydrated && deadlinesHydrated;
+  const plannerHydrated = usePlannerStore((s) => s.hydrated);
+  const careerHydrated = useCareerStore((s) => s.hydrated);
+  const ready =
+    hydrated && timetableHydrated && deadlinesHydrated && plannerHydrated && careerHydrated;
 
   if (pathname === "/login" || pathname === "/register") {
     return <>{children}</>;

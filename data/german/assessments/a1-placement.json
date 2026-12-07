@@ -1,0 +1,73 @@
+[
+  {
+    "id": "place_1",
+    "kind": "vocab",
+    "promptEn": "What does 'Danke' mean?",
+    "promptUr": "'Danke' کا مطلب کیا ہے؟",
+    "options": ["hello", "thank you", "goodbye", "please"],
+    "answer": "thank you",
+    "weakArea": "everyday_vocab"
+  },
+  {
+    "id": "place_2",
+    "kind": "article",
+    "promptEn": "Choose the article: ___ Haus",
+    "promptUr": "آرٹیکل چنیں: ___ Haus",
+    "options": ["der", "die", "das"],
+    "answer": "das",
+    "weakArea": "articles"
+  },
+  {
+    "id": "place_3",
+    "kind": "grammar",
+    "promptEn": "Fill: Ich ___ Student. (sein)",
+    "promptUr": "خالی: Ich ___ Student۔",
+    "answer": "bin",
+    "weakArea": "sein_haben"
+  },
+  {
+    "id": "place_4",
+    "kind": "vocab",
+    "promptEn": "What is 'Universität' in English?",
+    "promptUr": "'Universität' انگریزی میں؟",
+    "options": ["library", "university", "office", "station"],
+    "answer": "university",
+    "weakArea": "university_vocab"
+  },
+  {
+    "id": "place_5",
+    "kind": "grammar",
+    "promptEn": "Which pronoun means 'we'?",
+    "promptUr": "'ہم' کے لیے کون سا ضمیر؟",
+    "options": ["ihr", "wir", "sie", "du"],
+    "answer": "wir",
+    "weakArea": "pronouns"
+  },
+  {
+    "id": "place_6",
+    "kind": "sentence",
+    "promptEn": "Which sentence is correct?",
+    "promptUr": "کون سا جملہ درست ہے؟",
+    "options": ["Ich Deutsch lerne.", "Lerne ich Deutsch heute.", "Ich lerne Deutsch."],
+    "answer": "Ich lerne Deutsch.",
+    "weakArea": "sentence_structure"
+  },
+  {
+    "id": "place_7",
+    "kind": "vocab",
+    "promptEn": "What does 'Bahnhof' mean?",
+    "promptUr": "'Bahnhof' کا مطلب؟",
+    "options": ["airport", "bus stop", "train station", "hospital"],
+    "answer": "train station",
+    "weakArea": "travel_vocab"
+  },
+  {
+    "id": "place_8",
+    "kind": "article",
+    "promptEn": "Choose: ___ Milch",
+    "promptUr": "چنیں: ___ Milch",
+    "options": ["der", "die", "das"],
+    "answer": "die",
+    "weakArea": "articles"
+  }
+]

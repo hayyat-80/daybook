@@ -1,0 +1,202 @@
+[
+  {
+    "id": "intro",
+    "titleEn": "Introducing myself",
+    "titleUr": "اپنا تعارف",
+    "level": "A1",
+    "settingEn": "You meet someone new at university.",
+    "settingUr": "یونیورسٹی میں نئے شخص سے ملاقات۔",
+    "prompts": [
+      {
+        "id": "intro_1",
+        "npcDe": "Hallo! Wie heißt du?",
+        "hintEn": "Say your name.",
+        "hintUr": "اپنا نام بتائیں۔",
+        "accepted": ["ich heiße", "mein name ist", "ich bin"],
+        "nativeDe": "Ich heiße Hayyat.",
+        "feedbackEn": "A natural answer: Ich heiße …",
+        "feedbackUr": "قدرتی جواب: Ich heiße …"
+      },
+      {
+        "id": "intro_2",
+        "npcDe": "Woher kommst du?",
+        "hintEn": "Say where you are from, or that you live in Chemnitz.",
+        "hintUr": "بتائیں آپ کہاں سے ہیں یا کیمینٹز میں رہتے ہیں۔",
+        "accepted": ["ich komme", "ich wohne", "aus"],
+        "nativeDe": "Ich wohne in Chemnitz.",
+        "feedbackEn": "Try: Ich wohne in Chemnitz.",
+        "feedbackUr": "کہیں: Ich wohne in Chemnitz۔"
+      }
+    ]
+  },
+  {
+    "id": "friends",
+    "titleEn": "Talking with friends",
+    "titleUr": "دوستوں سے بات",
+    "level": "A1",
+    "settingEn": "You meet a friend after class.",
+    "settingUr": "کلاس کے بعد دوست سے ملاقات۔",
+    "prompts": [
+      {
+        "id": "friends_1",
+        "npcDe": "Hallo! Wie geht's dir?",
+        "hintEn": "Say you are fine / good, and ask back.",
+        "hintUr": "کہیں آپ ٹھیک ہیں، اور واپس پوچھیں۔",
+        "accepted": ["gut", "geht", "danke", "und dir", "mir"],
+        "nativeDe": "Mir geht's gut, danke. Und dir?",
+        "feedbackEn": "Natural: Mir geht's gut, danke. Und dir?",
+        "feedbackUr": "قدرتی: Mir geht's gut, danke. Und dir?"
+      },
+      {
+        "id": "friends_2",
+        "npcDe": "Hast du heute Zeit?",
+        "hintEn": "Say yes/no and suggest meeting or studying.",
+        "hintUr": "ہاں/نہیں کہیں اور ملنے یا پڑھنے کی بات کریں۔",
+        "accepted": ["ja", "nein", "zeit", "treffen", "lernen", "heute"],
+        "nativeDe": "Ja, heute Abend habe ich Zeit.",
+        "feedbackEn": "Try: Ja, heute Abend habe ich Zeit.",
+        "feedbackUr": "کہیں: Ja, heute Abend habe ich Zeit۔"
+      }
+    ]
+  },
+  {
+    "id": "cafe",
+    "titleEn": "Ordering food",
+    "titleUr": "کھانا آرڈر کرنا",
+    "level": "A1",
+    "settingEn": "You are in a café.",
+    "settingUr": "آپ کیفے میں ہیں۔",
+    "prompts": [
+      {
+        "id": "cafe_1",
+        "npcDe": "Was möchten Sie trinken?",
+        "hintEn": "Order a coffee or tea.",
+        "hintUr": "کافی یا چائے آرڈر کریں۔",
+        "accepted": ["kaffee", "tee", "möchte", "bitte"],
+        "nativeDe": "Einen Kaffee bitte.",
+        "feedbackEn": "Simple and polite: Einen Kaffee bitte.",
+        "feedbackUr": "سادہ اور مؤدبانہ: Einen Kaffee bitte۔"
+      }
+    ]
+  },
+  {
+    "id": "shopping",
+    "titleEn": "At the supermarket",
+    "titleUr": "سپر مارکیٹ میں",
+    "level": "A1",
+    "settingEn": "You ask about a product.",
+    "settingUr": "آپ کسی چیز کے بارے میں پوچھتے ہیں۔",
+    "prompts": [
+      {
+        "id": "shop_1",
+        "npcDe": "Kann ich Ihnen helfen?",
+        "hintEn": "Ask where the bread is, or say you are just looking.",
+        "hintUr": "روٹی کہاں ہے پوچھیں، یا کہیں صرف دیکھ رہا ہوں۔",
+        "accepted": ["brot", "suche", "wo", "nur schauen", "danke"],
+        "nativeDe": "Wo finde ich das Brot?",
+        "feedbackEn": "Useful: Wo finde ich das Brot?",
+        "feedbackUr": "مفید: Wo finde ich das Brot؟"
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "titleEn": "Asking for directions",
+    "titleUr": "راستہ پوچھنا",
+    "level": "A1",
+    "settingEn": "You need the train station.",
+    "settingUr": "آپ کو ریلوے اسٹیشن چاہیے۔",
+    "prompts": [
+      {
+        "id": "dir_1",
+        "npcDe": "Guten Tag!",
+        "hintEn": "Ask where the Bahnhof is.",
+        "hintUr": "Bahnhof کہاں ہے پوچھیں۔",
+        "accepted": ["bahnhof", "wo ist", "wie komme"],
+        "nativeDe": "Entschuldigung, wo ist der Bahnhof?",
+        "feedbackEn": "Polite: Entschuldigung, wo ist der Bahnhof?",
+        "feedbackUr": "مؤدبانہ: Entschuldigung, wo ist der Bahnhof؟"
+      }
+    ]
+  },
+  {
+    "id": "uni",
+    "titleEn": "Talking to university staff",
+    "titleUr": "یونیورسٹی عملے سے بات",
+    "level": "A1",
+    "settingEn": "At the university office.",
+    "settingUr": "یونیورسٹی دفتر میں۔",
+    "prompts": [
+      {
+        "id": "uni_1",
+        "npcDe": "Wie kann ich Ihnen helfen?",
+        "hintEn": "Say you need information about a course or appointment.",
+        "hintUr": "کورس یا ملاقات کے بارے میں معلومات مانگیں۔",
+        "accepted": ["information", "kurs", "termin", "brauche", "semester"],
+        "nativeDe": "Ich brauche Informationen zum Kurs.",
+        "feedbackEn": "Clear: Ich brauche Informationen zum Kurs.",
+        "feedbackUr": "صاف: Ich brauche Informationen zum Kurs۔"
+      }
+    ]
+  },
+  {
+    "id": "doctor",
+    "titleEn": "At the doctor",
+    "titleUr": "ڈاکٹر کے پاس",
+    "level": "A1",
+    "settingEn": "You feel unwell.",
+    "settingUr": "آپ ٹھیک محسوس نہیں کر رہے۔",
+    "prompts": [
+      {
+        "id": "doc_1",
+        "npcDe": "Was fehlt Ihnen?",
+        "hintEn": "Say you are sick or have pain.",
+        "hintUr": "کہیں آپ بیمار ہیں یا درد ہے۔",
+        "accepted": ["krank", "schmerz", "kopf", "fieber", "tut weh"],
+        "nativeDe": "Ich bin krank. Ich habe Kopfschmerzen.",
+        "feedbackEn": "Useful: Ich bin krank. / Ich habe Schmerzen.",
+        "feedbackUr": "مفید: Ich bin krank یا Ich habe Schmerzen۔"
+      }
+    ]
+  },
+  {
+    "id": "recruiter",
+    "titleEn": "Speaking with a recruiter",
+    "titleUr": "ریکریوٹر سے بات",
+    "level": "A2",
+    "settingEn": "Short call with a recruiter.",
+    "settingUr": "ریکریوٹر کے ساتھ مختصر کال۔",
+    "prompts": [
+      {
+        "id": "rec_1",
+        "npcDe": "Erzählen Sie kurz von Ihrer Erfahrung.",
+        "hintEn": "Say you are a software engineer with experience.",
+        "hintUr": "بتائیں آپ سافٹ ویئر انجینئر ہیں اور تجربہ ہے۔",
+        "accepted": ["software", "ingenieur", "jahre", "erfahrung", "entwickler"],
+        "nativeDe": "Ich bin Softwareingenieur und habe fünf Jahre Erfahrung.",
+        "feedbackEn": "Strong A2 answer with role + years.",
+        "feedbackUr": "کردار اور سالوں کے ساتھ مضبوط جواب۔"
+      }
+    ]
+  },
+  {
+    "id": "interview",
+    "titleEn": "Job interview basics",
+    "titleUr": "جاب انٹرویو کی بنیاد",
+    "level": "A2",
+    "settingEn": "First interview question.",
+    "settingUr": "پہلا انٹرویو سوال۔",
+    "prompts": [
+      {
+        "id": "int_1",
+        "npcDe": "Warum möchten Sie bei uns arbeiten?",
+        "hintEn": "Mention Germany, software, and learning.",
+        "hintUr": "جرمنی، سافٹ ویئر اور سیکھنے کا ذکر کریں۔",
+        "accepted": ["weil", "interesse", "software", "team", "deutschland", "lernen"],
+        "nativeDe": "Weil ich in Deutschland als Softwareingenieur arbeiten möchte.",
+        "feedbackEn": "Keep it short and clear with weil + reason.",
+        "feedbackUr": "مختصر اور صاف وجہ دیں۔"
+      }
+    ]
+  }
+]

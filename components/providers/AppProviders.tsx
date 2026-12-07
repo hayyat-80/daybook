@@ -7,8 +7,11 @@ import { I18nextProvider } from "react-i18next";
 import { ThemeProvider } from "@/design-system/theme";
 import i18n, { applyLanguage, type AppLanguage } from "@/i18n";
 import { Toast } from "@/components/ui/Toast";
+import { usePlannerReminders } from "@/hooks/usePlannerReminders";
 import { useAppStore } from "@/stores/appStore";
+import { useCareerStore } from "@/stores/careerStore";
 import { useDeadlinesStore } from "@/stores/deadlinesStore";
+import { usePlannerStore } from "@/stores/plannerStore";
 import { useTimetableStore } from "@/stores/timetableStore";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
@@ -16,16 +19,22 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const hydrateApp = useAppStore((s) => s.hydrate);
   const hydrateTimetable = useTimetableStore((s) => s.hydrate);
   const hydrateDeadlines = useDeadlinesStore((s) => s.hydrate);
+  const hydratePlanner = usePlannerStore((s) => s.hydrate);
+  const hydrateCareer = useCareerStore((s) => s.hydrate);
   const language = useAppStore((s) => s.settings.language);
   const hydrated = useAppStore((s) => s.hydrated);
   const isAuthScreen = pathname === "/login" || pathname === "/register";
+
+  usePlannerReminders(!isAuthScreen);
 
   useEffect(() => {
     if (isAuthScreen) return;
     void hydrateApp();
     void hydrateTimetable();
     void hydrateDeadlines();
-  }, [isAuthScreen, hydrateApp, hydrateTimetable, hydrateDeadlines]);
+    void hydratePlanner();
+    void hydrateCareer();
+  }, [isAuthScreen, hydrateApp, hydrateTimetable, hydrateDeadlines, hydratePlanner, hydrateCareer]);
 
   useEffect(() => {
     if (!hydrated) return;
