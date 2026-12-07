@@ -1,7 +1,9 @@
 import { apiGet, apiPut, isRemoteDbEnabled } from "@/services/persistence/remoteApi";
 import type { LoadResult } from "@/services/persistence/loadResult";
 import type { TimetableSnapshot } from "@/db/repositories/timetable";
+import type { CareerSnapshot } from "@/types/career";
 import type { StudyDeadline } from "@/types/deadlines";
+import type { PlannerSnapshot } from "@/types/planner";
 import type { DailyPrayerLog } from "@/types/prayer";
 import type { AppSettings, StoredLocation } from "@/types/settings";
 
@@ -165,4 +167,72 @@ export async function saveDeadlines(
     }
   }
   localSet("study_deadlines", deadlines);
+}
+
+export async function loadPlanner(): Promise<LoadResult<PlannerSnapshot> | null> {
+  if (isRemoteDbEnabled()) {
+    try {
+      const data = await apiGet<{ planner: PlannerSnapshot }>("/api/planner");
+      return {
+        data: data.planner ?? { categories: [], tasks: [], reviews: [] },
+        source: "remote",
+      };
+    } catch {
+      const local = localGet<PlannerSnapshot>("planner");
+      return local ? { data: local, source: "local-fallback" } : null;
+    }
+  }
+  const local = localGet<PlannerSnapshot>("planner");
+  return {
+    data: local ?? { categories: [], tasks: [], reviews: [] },
+    source: "local",
+  };
+}
+
+export async function savePlanner(
+  planner: PlannerSnapshot,
+  knownCount: number,
+): Promise<void> {
+  if (isRemoteDbEnabled()) {
+    try {
+      await apiPut("/api/planner", { planner, knownCount });
+      localSet("planner", planner);
+      return;
+    } catch {
+      throw new Error("Failed to save planner to remote");
+    }
+  }
+  localSet("planner", planner);
+}
+
+export async function loadCareer(): Promise<LoadResult<CareerSnapshot> | null> {
+  if (isRemoteDbEnabled()) {
+    try {
+      const data = await apiGet<{ career: CareerSnapshot }>("/api/career");
+      return { data: data.career, source: "remote" };
+    } catch {
+      const local = localGet<CareerSnapshot>("career");
+      return local ? { data: local, source: "local-fallback" } : null;
+    }
+  }
+  const local = localGet<CareerSnapshot>("career");
+  return local
+    ? { data: local, source: "local" }
+    : null;
+}
+
+export async function saveCareerSnapshot(
+  career: CareerSnapshot,
+  knownCount: number,
+): Promise<void> {
+  if (isRemoteDbEnabled()) {
+    try {
+      await apiPut("/api/career", { career, knownCount });
+      localSet("career", career);
+      return;
+    } catch {
+      throw new Error("Failed to save career to remote");
+    }
+  }
+  localSet("career", career);
 }

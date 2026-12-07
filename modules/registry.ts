@@ -7,12 +7,39 @@ export type AppModule = {
   href: string;
   titleKey: string;
   subtitleKey: string;
-  mark: "salah" | "studies";
+  mark: "salah" | "studies" | "planner" | "career" | "german";
   accent: string;
   enabled: boolean;
 };
 
 export const APP_MODULES: AppModule[] = [
+  {
+    id: "career",
+    href: "/career",
+    titleKey: "hub.modules.career.title",
+    subtitleKey: "hub.modules.career.subtitle",
+    mark: "career",
+    accent: "#2A6F6F",
+    enabled: true,
+  },
+  {
+    id: "german",
+    href: "/german",
+    titleKey: "hub.modules.german.title",
+    subtitleKey: "hub.modules.german.subtitle",
+    mark: "german",
+    accent: "#B45309",
+    enabled: true,
+  },
+  {
+    id: "planner",
+    href: "/planner",
+    titleKey: "hub.modules.planner.title",
+    subtitleKey: "hub.modules.planner.subtitle",
+    mark: "planner",
+    accent: "#C45C26",
+    enabled: true,
+  },
   {
     id: "salah",
     href: "/salah",

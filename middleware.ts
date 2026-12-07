@@ -16,7 +16,10 @@ function isPublicPath(pathname: string): boolean {
   if (pathname.startsWith("/_next")) return true;
   if (pathname === "/favicon.ico") return true;
   if (pathname === "/manifest.webmanifest" || pathname === "/manifest.json") return true;
+  if (pathname === "/sw.js") return true;
   if (pathname.startsWith("/icons")) return true;
+  if (pathname.startsWith("/api/push/vapid")) return true;
+  if (pathname.startsWith("/api/cron/")) return true;
   return false;
 }
 

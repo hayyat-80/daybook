@@ -14,12 +14,27 @@
       "studies": {
         "title": "Studies",
         "subtitle": "Timetable, deadlines, and course work"
+      },
+      "planner": {
+        "title": "My Daily Planner",
+        "subtitle": "Plan your day across study, work, and life"
+      },
+      "career": {
+        "title": "Career",
+        "subtitle": "Job applications, goals, and professional growth"
+      },
+      "german": {
+        "title": "Learn German",
+        "subtitle": "Personal A1→A2 tutor with daily lessons"
       }
     }
   },
   "nav": {
     "label": "Main",
     "home": "Home",
+    "planner": "Planner",
+    "career": "Career",
+    "german": "German",
     "salah": "Salah",
     "studies": "Studies",
     "settings": "Settings"
@@ -103,6 +118,8 @@
     "saving": "Saving…",
     "save": "Save",
     "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
     "completed": "completed",
     "remaining": "remaining",
     "timeHasArrived": "Time has arrived",
@@ -342,6 +359,341 @@
       "planEmpty": "No dates found. Use lines like 12.10.2026 In-presence class (A10.204).",
       "datesRequired": "Add at least one date.",
       "sessionLabelRequired": "Each session needs a name."
+    }
+  },
+  "planner": {
+    "title": "My Daily Planner",
+    "subtitle": "Quickly plan, schedule, and track your day.",
+    "quickAdd": "Quick Add",
+    "parse": "Extract details",
+    "save": "Save task",
+    "back": "Back",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete task?",
+    "deleteBody": "This task will be removed from your planner.",
+    "markDone": "Mark completed",
+    "markOpen": "Mark not started",
+    "untimed": "Anytime",
+    "unscheduled": "Inbox",
+    "emptyDay": "Nothing planned for this day.",
+    "emptyTasks": "No tasks match these filters.",
+    "overlap": "Overlap",
+    "minutes": "{{count}} min",
+    "confirmParsed": "Confirm the details, then save.",
+    "naturalHint": "Type naturally — date, time, place, and category are detected for you.",
+    "nav": {
+      "dashboard": "Dashboard",
+      "myDay": "My Day",
+      "calendar": "Calendar",
+      "tasks": "Tasks",
+      "inbox": "Inbox",
+      "review": "Review",
+      "settings": "Settings"
+    },
+    "modes": {
+      "natural": "Type it",
+      "manual": "Form"
+    },
+    "fields": {
+      "sayIt": "What do you need to do?",
+      "title": "Title",
+      "date": "Date",
+      "start": "Start",
+      "end": "End",
+      "duration": "Duration (min)",
+      "category": "Category",
+      "location": "Location",
+      "priority": "Priority",
+      "status": "Status",
+      "notes": "Notes"
+    },
+    "placeholders": {
+      "natural": "Tomorrow at 9 AM, visit the Bürgeramt in Chemnitz"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "status": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "source": {
+      "planner": "Planner",
+      "study_deadline": "Studies",
+      "class": "Class",
+      "german": "German",
+      "job_application": "Jobs",
+      "career": "Career"
+    },
+    "filters": {
+      "open": "Open",
+      "all": "All",
+      "done": "Done",
+      "allCategories": "All categories"
+    },
+    "dashboard": {
+      "priorities": "Top priorities",
+      "noPriorities": "Add a task to set today’s focus.",
+      "openDay": "My Day",
+      "today": "Today’s schedule",
+      "items": "{{count}} items",
+      "reminders": "Upcoming reminders",
+      "noReminders": "No upcoming reminders.",
+      "overdue": "{{count}} overdue"
+    },
+    "day": {
+      "timeline": "Timeline",
+      "untimed": "Unscheduled today",
+      "noUntimed": "No untimed tasks.",
+      "completed": "Completed",
+      "postponeHint": "Postpone",
+      "postpone": "Move “{{title}}” to tomorrow"
+    },
+    "calendar": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "addOnDate": "Add"
+    },
+    "inbox": {
+      "title": "Inbox",
+      "subtitle": "Unscheduled tasks waiting for a date.",
+      "empty": "Inbox is clear.",
+      "schedule": "Schedule",
+      "suggestions": "Suggestions",
+      "suggestionsHint": "Tasks that still need a date or time.",
+      "needsTime": "Needs a time"
+    },
+    "review": {
+      "morning": "Morning planning",
+      "morningHint": "Today’s top priorities and focus.",
+      "confirmMorning": "Confirm morning plan",
+      "evening": "Evening review",
+      "eveningHint": "What got done, what to move, and tomorrow’s focus.",
+      "whatCompleted": "What did I complete?",
+      "whatMissed": "What did I miss?",
+      "tomorrowFocus": "Most important for tomorrow",
+      "moveTomorrow": "Move unfinished to tomorrow",
+      "saveEvening": "Save evening review",
+      "saved": "Saved",
+      "weekly": "Weekly summary",
+      "completionRate": "Completion rate",
+      "completedCount": "Completed",
+      "missedCount": "Still open",
+      "heatmap": "Completion heatmap"
+    },
+    "settings": {
+      "categories": "Categories",
+      "system": "Built-in",
+      "custom": "Custom",
+      "newCategory": "New category name",
+      "color": "Color",
+      "addCategory": "Add category",
+      "notifications": "Reminders",
+      "notificationsHint": "Uses browser / Home Screen notifications on supported devices.",
+      "enableReminders": "Enable local reminders",
+      "defaultReminder": "Default minutes before",
+      "permissionGranted": "Notification permission granted.",
+      "permissionNeeded": "Allow notifications to receive reminders.",
+      "permissionUnsupported": "Notifications are not available in this browser.",
+      "requestPermission": "Allow notifications",
+      "iosHint": "On iPhone: Add to Home Screen, open the app, then allow notifications.",
+      "timezone": "Timezone",
+      "timezoneHint": "Planner times use your location timezone (default Europe/Berlin).",
+      "deleteCategory": "Delete category",
+      "deleteCategoryBody": "Custom category “{{name}}” will be removed."
+    },
+    "errors": {
+      "empty": "Type something first.",
+      "title": "A title is required.",
+      "save": "Could not save the task."
+    }
+  },
+  "german": {
+    "title": "Learn German",
+    "subtitle": "Personal tutor — English + Urdu explanations.",
+    "nav": {
+      "home": "Home",
+      "lesson": "Lesson",
+      "practice": "Practice",
+      "goals": "Goals"
+    },
+    "placementNeeded": "Start with a short A1 placement",
+    "placementHint": "We’ll find weak areas and unlock your first lesson.",
+    "startPlacement": "Take placement test",
+    "streakLabel": "Streak",
+    "weekLabel": "This week",
+    "wordsLabel": "Words",
+    "homeTitle": "Personal German tutor",
+    "streak": "{{count}}-day streak",
+    "levelLine": "Level {{level}} → target {{target}}",
+    "startLesson": "Start today’s lesson",
+    "openLessonAgain": "Open today’s lesson",
+    "weakAreas": "Weak areas",
+    "noWeak": "No weak areas flagged yet.",
+    "progress": "Progress",
+    "wordsLearned": "{{count}} words introduced",
+    "difficultWords": "{{count}} marked difficult",
+    "grammarFocus": "Grammar focus: {{topic}}",
+    "extraPractice": "Extra practice",
+    "practiceEmpty": "Learn some words in a lesson first.",
+    "noArticle": "No article",
+    "assessProgress": "Question {{current}} of {{total}}",
+    "yourAnswer": "Your answer",
+    "correct": "Correct",
+    "incorrect": "Not quite",
+    "tryRemember": "Remember this for next time.",
+    "check": "Check",
+    "nextQuestion": "Next",
+    "finishAssess": "Start first lesson",
+    "phase": "{{phase}} · step {{step}}/{{total}}",
+    "phases": {
+      "revision": "Quick revision",
+      "vocab": "10 new words",
+      "grammar": "Grammar",
+      "conversation": "Conversation",
+      "exercises": "Exercises",
+      "test": "Daily test",
+      "summary": "Progress summary"
+    },
+    "continue": "Continue",
+    "nextWord": "Next word",
+    "listen": "Listen",
+    "revisionHint": "Tap Listen, then say each word aloud before continuing.",
+    "noRevision": "No words to revise yet — you’ll build a queue as you learn.",
+    "partner": "Partner",
+    "replyGerman": "Reply in German",
+    "summaryTest": "Test score: {{score}}%",
+    "summaryTestLabel": "Test score",
+    "summaryWords": "New words today: {{count}}",
+    "summaryGrammar": "Grammar: {{topic}}",
+    "saveProgress": "Save progress",
+    "saved": "Saved",
+    "backHome": "Back to German home",
+    "goals": {
+      "title": "German goals",
+      "hint": "Set weekly lesson targets and your CEFR band.",
+      "daysPerWeek": "Lesson days per week",
+      "level": "Current level",
+      "target": "Target level",
+      "saved": "Saved.",
+      "reminders": "Lesson reminders",
+      "remindersHint": "Enable Web Push from Career → Alerts once, then tune German times here.",
+      "addReminder": "Add",
+      "noReminders": "No German reminders yet.",
+      "lessonReminder": "German lesson",
+      "time": "Time",
+      "label": "Label"
+    }
+  },
+  "career": {
+    "title": "Career",
+    "subtitle": "Job applications and professional growth goals.",
+    "nav": {
+      "dashboard": "Dashboard",
+      "jobs": "Jobs",
+      "schedule": "Schedule",
+      "notifications": "Alerts"
+    },
+    "dashboard": {
+      "jobsToday": "Job applications",
+      "openJobs": "Open jobs",
+      "submitted": "In pipeline",
+      "weekApps": "This week",
+      "totalApps": "Tracked",
+      "upcoming": "Upcoming follow-ups / interviews",
+      "noUpcoming": "Nothing scheduled.",
+      "reminders": "Job reminder schedule"
+    },
+    "jobs": {
+      "search": "Search",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "stats": "Applications",
+      "add": "Add application",
+      "edit": "Edit",
+      "delete": "Delete",
+      "open": "Open",
+      "back": "All jobs",
+      "empty": "No applications yet",
+      "emptyBody": "Track roles you’re interested in, then set follow-ups.",
+      "notFound": "Application not found.",
+      "deleteBody": "Remove “{{company}} — {{title}}” from your tracker?",
+      "total": "Total",
+      "sections": {
+        "basics": "Basics",
+        "dates": "Dates",
+        "notes": "Details"
+      },
+      "statuses": {
+        "interested": "Interested",
+        "to_apply": "To apply",
+        "applied": "Applied",
+        "follow_up": "Follow-up required",
+        "interview_scheduled": "Interview scheduled",
+        "technical_interview": "Technical interview",
+        "rejected": "Rejected",
+        "offer": "Offer received"
+      },
+      "fields": {
+        "company": "Company",
+        "title": "Job title",
+        "status": "Status",
+        "location": "Location",
+        "jobType": "Job type",
+        "german": "Required German",
+        "applicationDate": "Application date",
+        "deadline": "Deadline",
+        "followUp": "Follow-up date",
+        "interview": "Interview date",
+        "skills": "Skills (comma-separated)",
+        "url": "URL / description",
+        "contact": "Recruiter / contact",
+        "notes": "Notes"
+      },
+      "errors": {
+        "required": "Company and title are required.",
+        "duplicate": "You already tracked “{{company}}” for this title."
+      }
+    },
+    "schedule": {
+      "title": "Career schedule & goals",
+      "hint": "Editable weekly job-search targets — Chemnitz / Europe/Berlin defaults.",
+      "jobApps": "Job applications per week",
+      "interviewPrep": "Interview prep sessions",
+      "networking": "Networking conversations",
+      "hours": "Available hours per day",
+      "saved": "Saved."
+    },
+    "push": {
+      "title": "Web push notifications",
+      "iosHint": "On iPhone, Add to Home Screen first, then open Daybook from the icon and enable notifications.",
+      "a2hs1": "Share → Add to Home Screen",
+      "a2hs2": "Open Daybook from the Home Screen icon",
+      "a2hs3": "Tap Enable notifications below",
+      "serverReady": "Server VAPID keys look configured.",
+      "notConfigured": "Set NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, and VAPID_SUBJECT on the server.",
+      "permissionGranted": "Notification permission granted.",
+      "permissionNeeded": "Permission not granted yet.",
+      "unsupported": "Push is not supported in this browser.",
+      "denied": "Permission denied.",
+      "enabled": "Push subscription saved.",
+      "failed": "Could not enable or send push.",
+      "testSent": "Test sent to {{count}} subscription(s).",
+      "enable": "Enable notifications",
+      "test": "Send test notification",
+      "schedules": "Reminder times",
+      "addSchedule": "Add",
+      "time": "Time",
+      "label": "Label",
+      "noSchedules": "No job reminders yet",
+      "deleteConfirm": "Remove this reminder?"
     }
   }
 }
