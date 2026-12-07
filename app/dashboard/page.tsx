@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-/** Alias for the home dashboard. */
+/** Alias for the authenticated home dashboard. */
 export default function DashboardAliasPage() {
-  redirect("/");
+  redirect("/home");
 }

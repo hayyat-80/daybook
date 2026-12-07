@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Field, TextInput } from "@/components/ui/Field";
 import { PageLoader } from "@/components/ui/Loader";
 import { PasswordInput } from "@/components/ui/PasswordInput";
+import { useAuthStore } from "@/stores/authStore";
 
 function mapError(code: string | undefined, t: (k: string) => string): string {
   switch (code) {
@@ -27,6 +28,7 @@ function LoginForm() {
   const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const setUser = useAuthStore((s) => s.setUser);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -48,6 +50,7 @@ function LoginForm() {
         error?: string;
         code?: string;
         errors?: Record<string, string>;
+        user?: { id: string; email: string; name: string; role?: string };
       } | null;
 
       if (!res.ok) {
@@ -60,8 +63,10 @@ function LoginForm() {
         return;
       }
 
+      if (data?.user) setUser(data.user);
+
       const next = searchParams.get("next");
-      const target = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+      const target = next && next.startsWith("/") && !next.startsWith("//") ? next : "/home";
       router.replace(target);
       router.refresh();
     } catch {

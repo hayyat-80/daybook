@@ -8,7 +8,7 @@ import { Shell } from "@/components/ui/Shell";
 export default function CareerLayout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   return (
-    <Shell title={t("career.title")} subtitle={t("career.subtitle")} backHref="/" nav={<CareerNav />}>
+    <Shell title={t("career.title")} subtitle={t("career.subtitle")} backHref="/home" nav={<CareerNav />}>
       {children}
     </Shell>
   );

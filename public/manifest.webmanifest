@@ -2,7 +2,7 @@
   "name": "Daybook",
   "short_name": "Daybook",
   "description": "Prayer, studies, planner, career and German learning",
-  "start_url": "/",
+  "start_url": "/home",
   "display": "standalone",
   "background_color": "#F4F6F5",
   "theme_color": "#1F7A66",

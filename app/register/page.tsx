@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Field, TextInput } from "@/components/ui/Field";
 import { PageLoader } from "@/components/ui/Loader";
 import { PasswordInput } from "@/components/ui/PasswordInput";
+import { useAuthStore } from "@/stores/authStore";
 
 function mapError(code: string | undefined, t: (k: string) => string): string {
   switch (code) {
@@ -43,6 +44,7 @@ function mapError(code: string | undefined, t: (k: string) => string): string {
 export default function RegisterPage() {
   const { t } = useTranslation();
   const router = useRouter();
+  const setUser = useAuthStore((s) => s.setUser);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -86,6 +88,7 @@ export default function RegisterPage() {
         error?: string;
         code?: string;
         errors?: Record<string, string>;
+        user?: { id: string; email: string; name: string; role?: string };
       } | null;
 
       if (!res.ok) {
@@ -105,7 +108,8 @@ export default function RegisterPage() {
         return;
       }
 
-      router.replace("/");
+      if (data?.user) setUser(data.user);
+      router.replace("/home");
       router.refresh();
     } catch {
       setError(t("auth.registerFailed"));

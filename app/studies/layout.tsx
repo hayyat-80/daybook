@@ -13,7 +13,7 @@ export default function StudiesLayout({ children }: { children: React.ReactNode 
     <Shell
       title={t("studies.title")}
       subtitle={t("studies.subtitle")}
-      backHref="/"
+      backHref="/home"
       nav={
         <>
           <SemesterPicker />

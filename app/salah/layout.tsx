@@ -12,7 +12,7 @@ export default function SalahLayout({ children }: { children: React.ReactNode })
     <Shell
       title={t("hub.modules.salah.title")}
       subtitle={t("hub.modules.salah.subtitle")}
-      backHref="/"
+      backHref="/home"
       nav={<SalahNav />}
     >
       {children}

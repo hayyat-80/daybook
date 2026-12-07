@@ -10,7 +10,7 @@ export default function PlannerLayout({ children }: { children: React.ReactNode 
   const { t } = useTranslation();
 
   return (
-    <Shell title={t("planner.title")} subtitle={t("planner.subtitle")} backHref="/" nav={<PlannerNav />}>
+    <Shell title={t("planner.title")} subtitle={t("planner.subtitle")} backHref="/home" nav={<PlannerNav />}>
       {children}
       <QuickAddFab />
     </Shell>

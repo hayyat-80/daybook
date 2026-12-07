@@ -1,215 +1,169 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Shell } from "@/components/ui/Shell";
-import { usePrayerDay, useTickingNow } from "@/hooks/usePrayerDay";
-import { computeStats } from "@/services/insights/stats";
-import { formatLocationLabel } from "@/services/location/locationService";
-import { formatDisplayDate, occurrencesForDate } from "@/services/timetable/recurrence";
-import { countCompleted, dateKeyFromDate } from "@/services/tracking/prayerLog";
-import { useAppStore } from "@/stores/appStore";
-import { useDeadlinesStore } from "@/stores/deadlinesStore";
-import { useTimetableStore } from "@/stores/timetableStore";
+import { DayOrbitLazy } from "@/components/landing/DayOrbitLazy";
+import { APP_MODULES } from "@/modules/registry";
+import { useAuthStore } from "@/stores/authStore";
 
-import styles from "./page.module.css";
+const STEPS = ["capture", "plan", "track"] as const;
 
-export default function DashboardPage() {
-  const { t, i18n } = useTranslation();
-  const now = useTickingNow(30_000);
-  const dateKey = dateKeyFromDate(now);
-  const { nextInfo, remainingLabel, heroTimeLabel } = usePrayerDay(now);
+export default function LandingPage() {
+  const { t } = useTranslation();
+  const user = useAuthStore((s) => s.user);
+  const authHydrated = useAuthStore((s) => s.hydrated);
+  const signedIn = Boolean(user);
 
-  const location = useAppStore((s) => s.location);
-  const prayerLogs = useAppStore((s) => s.prayerLogs);
-  const log = prayerLogs[dateKey];
-  const completed = log ? countCompleted(log) : 0;
-  const stats = useMemo(() => computeStats(prayerLogs, now), [prayerLogs, now]);
-
-  const semesters = useTimetableStore((s) => s.semesters);
-  const activeSemesterId = useTimetableStore((s) => s.activeSemesterId);
-  const entries = useTimetableStore((s) => s.entries);
-  const activeSemester = semesters.find((s) => s.id === activeSemesterId) ?? null;
-  const activeEntries = useMemo(
-    () => entries.filter((e) => e.semesterId === activeSemesterId),
-    [entries, activeSemesterId],
-  );
-  const classesToday = useMemo(
-    () => occurrencesForDate(activeEntries, dateKey, activeSemester?.breaks),
-    [activeEntries, dateKey, activeSemester?.breaks],
-  );
-
-  const deadlines = useDeadlinesStore((s) => s.items);
-  const openDeadlines = useMemo(
-    () => deadlines.filter((d) => !d.done).toSorted((a, b) => a.dueDate.localeCompare(b.dueDate)),
-    [deadlines],
-  );
-  const overdue = openDeadlines.filter((d) => d.dueDate < dateKey);
-  const upcoming = openDeadlines.filter((d) => d.dueDate >= dateKey).slice(0, 5);
-  const dueSoon = openDeadlines.filter((d) => d.dueDate >= dateKey && d.dueDate <= addDays(dateKey, 7));
-
-  const locale = i18n.language === "ar" ? "ar" : i18n.language === "de" ? "de-DE" : "en-US";
-  const dateLabel = now.toLocaleDateString(locale, {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-  });
-
-  const remainingText =
-    remainingLabel === "now" ? t("common.now") : remainingLabel;
+  const primaryHref = signedIn ? "/home" : "/register";
+  const primaryLabel = signedIn ? t("landing.nav.openApp") : t("landing.hero.primary");
 
   return (
-    <Shell brand>
-      <div className={styles.dash}>
-        <header className={styles.top}>
-          <div>
-            <p className={styles.kicker}>
-              <span className={styles.dot} />
-              {formatLocationLabel(location)}
-            </p>
-            <h1 className={styles.greeting}>{t("common.assalamuAlaikum")}</h1>
-            <p className={styles.dateLine}>{dateLabel}</p>
-          </div>
-        </header>
+    <div className="landing">
+      <header className="landing-nav">
+        <Link href="/" className="landing-nav__brand">
+          {t("hub.appName")}
+        </Link>
+        <nav className="landing-nav__links" aria-label={t("landing.navLabel")}>
+          <a href="#features">{t("landing.nav.features")}</a>
+          <a href="#how">{t("landing.nav.how")}</a>
+          <a href="#why">{t("landing.nav.why")}</a>
+        </nav>
+        <div className="landing-nav__actions" aria-busy={!authHydrated}>
+          {!authHydrated ? (
+            <span className="landing-nav__cta-slot" aria-hidden />
+          ) : signedIn ? (
+            <Link href="/home" className="ui-btn ui-btn--primary landing-nav__cta">
+              {t("landing.nav.openApp")}
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" className="landing-link">
+                {t("landing.nav.signIn")}
+              </Link>
+              <Link href="/register" className="ui-btn ui-btn--primary landing-nav__cta">
+                {t("landing.nav.getStarted")}
+              </Link>
+            </>
+          )}
+        </div>
+      </header>
 
-        <section className={styles.stats} aria-label={t("dashboard.overview")}>
-          <div className={styles.stat}>
-            <span className={styles.statLabel}>{t("dashboard.stats.salah")}</span>
-            <strong className={styles.statValue}>
-              {completed}
-              <span className={styles.statSuffix}>/5</span>
-            </strong>
-            <span className={styles.statHint}>
-              {t("insights.currentStreak")}: {t("insights.days", { count: stats.currentStreak })}
-            </span>
+      <main>
+        <section className="landing-hero">
+          <div className="landing-hero__visual" aria-hidden>
+            <DayOrbitLazy />
           </div>
-          <div className={styles.stat}>
-            <span className={styles.statLabel}>{t("dashboard.stats.classes")}</span>
-            <strong className={styles.statValue}>{classesToday.length}</strong>
-            <span className={styles.statHint}>{t("dashboard.stats.classesHint")}</span>
-          </div>
-          <div className={styles.stat}>
-            <span className={styles.statLabel}>{t("dashboard.stats.deadlines")}</span>
-            <strong className={styles.statValue}>{dueSoon.length}</strong>
-            <span className={styles.statHint}>
-              {overdue.length > 0
-                ? t("dashboard.stats.overdue", { count: overdue.length })
-                : t("dashboard.stats.deadlinesHint")}
-            </span>
+          <div className="landing-hero__content">
+            <p className="landing-kicker">{t("hub.appName")}</p>
+            <h1 className="landing-hero__title">{t("landing.hero.title")}</h1>
+            <p className="landing-hero__lead">{t("landing.hero.lead")}</p>
+            <div className="landing-hero__actions" aria-busy={!authHydrated}>
+              {authHydrated ? (
+                <>
+                  <Link href={primaryHref} className="ui-btn ui-btn--primary">
+                    {primaryLabel}
+                  </Link>
+                  {!signedIn ? (
+                    <Link href="/login" className="ui-btn ui-btn--ghost">
+                      {t("landing.hero.secondary")}
+                    </Link>
+                  ) : null}
+                </>
+              ) : (
+                <span className="landing-hero__cta-slot" aria-hidden />
+              )}
+            </div>
           </div>
         </section>
 
-        <div className={styles.grid}>
-          <section className={`${styles.panel} ${styles.panelHero}`}>
-            <div className={styles.panelHead}>
-              <h2 className={styles.panelTitle}>{t("dashboard.salah.title")}</h2>
-              <Link href="/salah" className={styles.panelLink}>
-                {t("dashboard.open")}
-              </Link>
-            </div>
-            <div className={styles.hero}>
-              <div className={styles.heroLabel}>
-                {nextInfo.isCurrentWindow ? t("today.currentPrayer") : t("today.nextPrayer")}
-              </div>
-              <div className={styles.heroName}>{t(`prayers.${nextInfo.id}`)}</div>
-              <div className={styles.heroTime}>{heroTimeLabel}</div>
-              <div className={styles.heroMeta}>
-                {remainingText}
-                <span className={styles.sep}>·</span>
-                {t("today.progress", { completed, total: 5 })}
-              </div>
-            </div>
-            <div className={styles.meter} aria-hidden>
-              <div
-                className={styles.meterFill}
-                style={{ ["--meter" as string]: `${(completed / 5) * 100}%` }}
-              />
-            </div>
-          </section>
+        <section className="landing-section" id="overview">
+          <div className="landing-section__inner">
+            <h2 className="landing-section__title">{t("landing.overview.title")}</h2>
+            <p className="landing-section__text">{t("landing.overview.body")}</p>
+          </div>
+        </section>
 
-          <section className={`${styles.panel} ${styles.panelClasses}`}>
-            <div className={styles.panelHead}>
-              <h2 className={styles.panelTitle}>{t("dashboard.classes.title")}</h2>
-              <Link href="/studies" className={styles.panelLink}>
-                {t("dashboard.open")}
-              </Link>
-            </div>
-            {classesToday.length === 0 ? (
-              <p className={styles.empty}>{t("dashboard.classes.empty")}</p>
-            ) : (
-              <ul className={styles.list}>
-                {classesToday.map((occ) => (
-                  <li key={`${occ.entryId}-${occ.sessionId}-${occ.startTime}`} className={styles.row}>
-                    <span
-                      className={styles.swatch}
-                      style={{ ["--swatch" as string]: occ.color }}
-                      aria-hidden
-                    />
-                    <div className={styles.rowBody}>
-                      <div className={styles.rowTitle}>{occ.title}</div>
-                      <div className={styles.rowMeta}>
-                        {occ.sessionLabel}
-                        {occ.room ? ` · ${occ.room}` : ""}
-                      </div>
-                    </div>
-                    <div className={styles.rowTime}>
-                      {occ.startTime}
-                      <span className={styles.rowTimeEnd}>–{occ.endTime}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+        <section className="landing-section landing-section--features" id="features">
+          <div className="landing-section__inner">
+            <h2 className="landing-section__title">{t("landing.features.title")}</h2>
+            <p className="landing-section__text">{t("landing.features.lead")}</p>
+            <ul className="landing-features">
+              {APP_MODULES.filter((mod) => mod.enabled).map((mod) => (
+                <li key={mod.id} className="landing-feature" style={{ ["--feature-accent" as string]: mod.accent }}>
+                  <span className={`landing-feature__mark mark mark--${mod.mark}`} aria-hidden />
+                  <div>
+                    <h3 className="landing-feature__title">{t(mod.titleKey)}</h3>
+                    <p className="landing-feature__body">{t(mod.subtitleKey)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-          <section className={`${styles.panel} ${styles.panelWide}`}>
-            <div className={styles.panelHead}>
-              <h2 className={styles.panelTitle}>{t("dashboard.deadlines.title")}</h2>
-              <Link href="/studies/deadlines" className={styles.panelLink}>
-                {t("dashboard.open")}
+        <section className="landing-section" id="how">
+          <div className="landing-section__inner">
+            <h2 className="landing-section__title">{t("landing.how.title")}</h2>
+            <ol className="landing-steps">
+              {STEPS.map((step, i) => (
+                <li key={step} className="landing-step">
+                  <span className="landing-step__n">{i + 1}</span>
+                  <div>
+                    <h3 className="landing-step__title">{t(`landing.how.steps.${step}.title`)}</h3>
+                    <p className="landing-step__body">{t(`landing.how.steps.${step}.body`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="landing-section landing-section--why" id="why">
+          <div className="landing-section__inner">
+            <h2 className="landing-section__title">{t("landing.why.title")}</h2>
+            <ul className="landing-why">
+              {(["onePlace", "mobileFirst", "private"] as const).map((key) => (
+                <li key={key}>
+                  <h3>{t(`landing.why.items.${key}.title`)}</h3>
+                  <p>{t(`landing.why.items.${key}.body`)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="landing-cta">
+          <div className="landing-cta__inner">
+            <h2 className="landing-cta__title">{t("landing.final.title")}</h2>
+            <p className="landing-cta__text">{t("landing.final.body")}</p>
+            {authHydrated ? (
+              <Link href={primaryHref} className="ui-btn ui-btn--primary">
+                {signedIn ? t("landing.nav.openApp") : t("landing.final.cta")}
               </Link>
-            </div>
-            {upcoming.length === 0 && overdue.length === 0 ? (
-              <p className={styles.empty}>{t("dashboard.deadlines.empty")}</p>
             ) : (
-              <ul className={styles.list}>
-                {[...overdue.slice(0, 3), ...upcoming].slice(0, 6).map((item) => {
-                  const isOverdue = item.dueDate < dateKey;
-                  const isToday = item.dueDate === dateKey;
-                  return (
-                    <li key={item.id} className={styles.row}>
-                      <div className={styles.rowBody}>
-                        <div className={styles.rowTitle}>{item.title}</div>
-                        {item.note ? <div className={styles.rowMeta}>{item.note}</div> : null}
-                      </div>
-                      <span
-                        className={`${styles.badge}${isOverdue ? ` ${styles.badgeDanger}` : ""}${isToday ? ` ${styles.badgeToday}` : ""}`}
-                      >
-                        {isOverdue
-                          ? t("deadlines.overdue")
-                          : isToday
-                            ? t("common.today")
-                            : formatDisplayDate(item.dueDate)}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <span className="landing-hero__cta-slot" aria-hidden />
             )}
-          </section>
+          </div>
+        </section>
+      </main>
+
+      <footer className="landing-footer">
+        <div className="landing-footer__inner">
+          <p className="landing-footer__brand">{t("hub.appName")}</p>
+          <p className="landing-footer__copy">{t("landing.footer.tagline")}</p>
+          <div className="landing-footer__links">
+            {!authHydrated ? null : signedIn ? (
+              <Link href="/home">{t("landing.nav.openApp")}</Link>
+            ) : (
+              <>
+                <Link href="/login">{t("landing.nav.signIn")}</Link>
+                <Link href="/register">{t("landing.nav.getStarted")}</Link>
+              </>
+            )}
+          </div>
         </div>
-      </div>
-    </Shell>
+      </footer>
+    </div>
   );
-}
-
-function addDays(dateKey: string, days: number): string {
-  const d = new Date(`${dateKey}T12:00:00`);
-  d.setDate(d.getDate() + days);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
 }

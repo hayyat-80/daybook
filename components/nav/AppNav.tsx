@@ -14,9 +14,9 @@ type NavItem = {
 /** Full set for desktop. */
 const DESKTOP_ITEMS: NavItem[] = [
   {
-    href: "/",
+    href: "/home",
     labelKey: "nav.home",
-    match: (path) => path === "/",
+    match: (path) => path === "/home",
     mark: "home",
   },
   {
@@ -59,9 +59,8 @@ const DESKTOP_ITEMS: NavItem[] = [
 
 /** Mobile bottom bar stays at 5 so tabs never wrap. Home + Settings live in the top bar. */
 const MOBILE_ITEMS: NavItem[] = DESKTOP_ITEMS.filter(
-  (item) => item.href !== "/" && item.href !== "/settings",
+  (item) => item.href !== "/settings" && item.href !== "/home",
 );
-
 export function AppNav() {
   const { t } = useTranslation();
   const pathname = usePathname();
@@ -70,7 +69,7 @@ export function AppNav() {
   return (
     <>
       <nav className="app-nav app-nav--desktop" aria-label={t("nav.label")}>
-        <Link href="/" className="app-nav__brand">
+        <Link href="/home" className="app-nav__brand">
           {t("hub.appName")}
         </Link>
         <div className="app-nav__links">
@@ -91,7 +90,7 @@ export function AppNav() {
       </nav>
 
       <header className="app-nav app-nav--mobile-top">
-        <Link href="/" className="app-nav__brand">
+        <Link href="/home" className="app-nav__brand">
           {t("hub.appName")}
         </Link>
         <Link

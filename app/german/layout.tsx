@@ -8,7 +8,7 @@ import { Shell } from "@/components/ui/Shell";
 export default function GermanLayout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   return (
-    <Shell title={t("german.title")} subtitle={t("german.subtitle")} backHref="/" nav={<GermanNav />}>
+    <Shell title={t("german.title")} subtitle={t("german.subtitle")} backHref="/home" nav={<GermanNav />}>
       {children}
     </Shell>
   );

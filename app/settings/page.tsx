@@ -9,7 +9,7 @@ export default function AppSettingsPage() {
   const { t } = useTranslation();
 
   return (
-    <Shell title={t("settings.title")} subtitle={t("settings.appSubtitle")} backHref="/">
+    <Shell title={t("settings.title")} subtitle={t("settings.appSubtitle")} backHref="/home">
       <div className="stack rise">
         <section className="panel">
           <AppSettingsForm />

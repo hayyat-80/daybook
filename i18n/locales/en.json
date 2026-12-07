@@ -39,6 +39,74 @@
     "studies": "Studies",
     "settings": "Settings"
   },
+  "landing": {
+    "navLabel": "Landing",
+    "nav": {
+      "features": "Features",
+      "how": "How it works",
+      "why": "Why Daybook",
+      "signIn": "Sign in",
+      "getStarted": "Get started",
+      "openApp": "Open Daybook"
+    },
+
+    "hero": {
+      "title": "Your whole day, kept in one place.",
+      "lead": "Prayer, studies, plans, job applications, and German learning — designed as a calm personal daybook you can add to your Home Screen.",
+      "primary": "Create account",
+      "secondary": "Sign in"
+    },
+    "overview": {
+      "title": "Built for a full day, not a single habit.",
+      "body": "Daybook brings the parts of life that usually live in separate apps into one authenticated space — so your agenda, reminders, and progress stay connected."
+    },
+    "features": {
+      "title": "What you can do",
+      "lead": "Five focused modules. Same account. Same mobile-first experience."
+    },
+    "how": {
+      "title": "How it works",
+      "steps": {
+        "capture": {
+          "title": "Capture what matters",
+          "body": "Log prayers, add courses and deadlines, jot planner tasks, track job applications, or start a German lesson."
+        },
+        "plan": {
+          "title": "See the day together",
+          "body": "Planner aggregates studies and linked career or German items into one agenda instead of duplicating them."
+        },
+        "track": {
+          "title": "Return tomorrow",
+          "body": "Streaks, SRS revision, follow-ups, and optional web push reminders help you continue without starting from scratch."
+        }
+      }
+    },
+    "why": {
+      "title": "Why Daybook",
+      "items": {
+        "onePlace": {
+          "title": "One place for the day",
+          "body": "Faith, university, work search, and language learning share one navigation and one data account."
+        },
+        "mobileFirst": {
+          "title": "Made for the phone",
+          "body": "Install as a Home Screen web app with a compact bottom bar and large tap targets."
+        },
+        "private": {
+          "title": "Your data, per account",
+          "body": "Email/password auth with per-user Turso storage. No invented social feed — just your records."
+        }
+      }
+    },
+    "final": {
+      "title": "Start your daybook.",
+      "body": "Create an account, then open Daybook from your Home Screen when you want it close at hand.",
+      "cta": "Get started"
+    },
+    "footer": {
+      "tagline": "Prayer, studies, planner, career, and German — in one Daybook."
+    }
+  },
   "dashboard": {
     "overview": "Today at a glance",
     "open": "Open",

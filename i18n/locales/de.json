@@ -39,6 +39,74 @@
     "studies": "Studium",
     "settings": "Einstellungen"
   },
+  "landing": {
+    "navLabel": "Startseite",
+    "nav": {
+      "features": "Funktionen",
+      "how": "So funktioniert’s",
+      "why": "Warum Daybook",
+      "signIn": "Anmelden",
+      "getStarted": "Loslegen",
+      "openApp": "Daybook öffnen"
+    },
+
+    "hero": {
+      "title": "Dein ganzer Tag an einem Ort.",
+      "lead": "Gebet, Studium, Pläne, Bewerbungen und Deutschlernen — als ruhiges persönliches Daybook, das du auf den Home-Bildschirm legen kannst.",
+      "primary": "Konto erstellen",
+      "secondary": "Anmelden"
+    },
+    "overview": {
+      "title": "Für den ganzen Tag, nicht nur eine Gewohnheit.",
+      "body": "Daybook verbindet Bereiche, die sonst in getrennten Apps leben, in einem authentifizierten Raum — Agenda, Erinnerungen und Fortschritt bleiben zusammen."
+    },
+    "features": {
+      "title": "Was du tun kannst",
+      "lead": "Fünf fokussierte Module. Ein Konto. Dieselbe mobile-first Erfahrung."
+    },
+    "how": {
+      "title": "So funktioniert’s",
+      "steps": {
+        "capture": {
+          "title": "Festhalten, was zählt",
+          "body": "Gebete loggen, Kurse und Deadlines anlegen, Planner-Aufgaben notieren, Bewerbungen tracken oder eine Deutschlektion starten."
+        },
+        "plan": {
+          "title": "Den Tag gemeinsam sehen",
+          "body": "Der Planner bündelt Studium und verknüpfte Karriere- oder Deutsch-Einträge in einer Agenda statt sie zu duplizieren."
+        },
+        "track": {
+          "title": "Morgen wiederkommen",
+          "body": "Streaks, SRS-Wiederholung, Follow-ups und optionale Web-Push-Erinnerungen helfen weiterzumachen."
+        }
+      }
+    },
+    "why": {
+      "title": "Warum Daybook",
+      "items": {
+        "onePlace": {
+          "title": "Ein Ort für den Tag",
+          "body": "Glaube, Uni, Jobsuche und Sprachlernen teilen eine Navigation und ein Datenkonto."
+        },
+        "mobileFirst": {
+          "title": "Fürs Handy gemacht",
+          "body": "Als Home-Screen-Web-App mit kompakter Leiste und großen Tipzielen installierbar."
+        },
+        "private": {
+          "title": "Deine Daten, pro Konto",
+          "body": "E-Mail/Passwort-Auth mit Turso-Speicher pro Nutzer. Kein erfundener Social Feed — nur deine Einträge."
+        }
+      }
+    },
+    "final": {
+      "title": "Starte dein Daybook.",
+      "body": "Erstelle ein Konto und öffne Daybook vom Home-Bildschirm, wenn du es griffbereit brauchst.",
+      "cta": "Loslegen"
+    },
+    "footer": {
+      "tagline": "Gebet, Studium, Planner, Karriere und Deutsch — in einem Daybook."
+    }
+  },
   "dashboard": {
     "overview": "Heute im Überblick",
     "open": "Öffnen",

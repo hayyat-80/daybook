@@ -1,17 +1,12 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
 import { Field, TextInput } from "@/components/ui/Field";
 import { PasswordInput } from "@/components/ui/PasswordInput";
-
-type ProfileUser = {
-  id: string;
-  email: string;
-  name: string;
-};
+import { useAuthStore, type AuthUser } from "@/stores/authStore";
 
 function mapError(code: string | undefined, t: (k: string) => string): string {
   switch (code) {
@@ -41,7 +36,9 @@ function mapError(code: string | undefined, t: (k: string) => string): string {
 export function UserProfileCard() {
   const { t } = useTranslation();
   const router = useRouter();
-  const [user, setUser] = useState<ProfileUser | null>(null);
+  const user = useAuthStore((s) => s.user);
+  const setUser = useAuthStore((s) => s.setUser);
+  const clearAuth = useAuthStore((s) => s.clear);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -51,30 +48,6 @@ export function UserProfileCard() {
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      try {
-        const res = await fetch("/api/auth/profile", {
-          credentials: "same-origin",
-          cache: "no-store",
-        });
-        if (!res.ok) return;
-        const data = (await res.json()) as { user?: ProfileUser };
-        if (!cancelled && data.user) {
-          setUser(data.user);
-          setName(data.user.name);
-          setEmail(data.user.email);
-        }
-      } catch {
-        // ignore
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   function startEdit() {
     if (!user) return;
@@ -117,7 +90,7 @@ export function UserProfileCard() {
         body: JSON.stringify(body),
       });
       const data = (await res.json().catch(() => null)) as {
-        user?: ProfileUser;
+        user?: AuthUser;
         errors?: Record<string, string>;
         error?: string;
       } | null;
@@ -131,7 +104,12 @@ export function UserProfileCard() {
         return;
       }
       if (data?.user) {
-        setUser(data.user);
+        setUser({
+          id: data.user.id,
+          email: data.user.email,
+          name: data.user.name,
+          role: user?.role,
+        });
         setName(data.user.name);
         setEmail(data.user.email);
       }
@@ -149,6 +127,7 @@ export function UserProfileCard() {
     setSigningOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+      clearAuth();
       router.replace("/login");
       router.refresh();
     } finally {

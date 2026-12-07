@@ -38,7 +38,7 @@ export function Shell({
             {backHref ? (
               <Link
                 href={backHref}
-                className={`app-shell__back${backHref === "/" ? " app-shell__back--root" : ""}`}
+                className={`app-shell__back${backHref === "/home" || backHref === "/" ? " app-shell__back--root" : ""}`}
               >
                 <Chevron direction="left" />
                 {backLabel ?? t("hub.backHome")}
